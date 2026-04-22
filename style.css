@@ -1,0 +1,279 @@
+:root {
+    --primary-color: #fca311;
+    --text-light: #ffffff;
+    --text-dark: #14213d;
+    --glass-bg: rgba(20, 33, 61, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-highlight: rgba(255, 255, 255, 0.1);
+    --success-color: #2a9d8f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-image: url('bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-light);
+}
+
+.presentation-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    position: relative;
+    perspective: 1000px;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out, visibility 0.5s;
+    transform: translateY(20px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+/* Title Slide Styles */
+.slide.title-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.slide.title-slide h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.start-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    background: var(--primary-color);
+    color: var(--text-dark);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 40px;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(252, 163, 17, 0.4);
+}
+
+/* Common Header Styles */
+.slide-header {
+    border-bottom: 2px solid var(--glass-border);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.part-title {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.slide-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.page-ref {
+    font-size: 1.2rem;
+    background: var(--glass-highlight);
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: #e0e0e0;
+}
+
+/* Choice Slide Styles */
+.question-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.question-text {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    line-height: 1.4;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.option-btn {
+    background: var(--glass-highlight);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 25px 30px;
+    font-size: 1.5rem;
+    border-radius: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.option-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(10px);
+}
+
+.option-btn.selected {
+    background: var(--primary-color);
+    color: var(--text-dark);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.question-footer {
+    margin-top: auto;
+    font-size: 1.2rem;
+    color: #bbb;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Lesson Slide Styles */
+.lesson-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+.lesson-content::-webkit-scrollbar {
+    width: 8px;
+}
+.lesson-content::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+.lesson-content::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+.lesson-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    border-radius: 16px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.lesson-label {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.lesson-text {
+    font-size: 1.3rem;
+    line-height: 1.6;
+}
+
+.lesson-text ul {
+    margin-left: 30px;
+    margin-top: 10px;
+}
+
+.lesson-text li {
+    margin-bottom: 10px;
+}
+
+/* Navigation Controls */
+.navigation-controls {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--glass-bg);
+    padding: 15px 40px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+.nav-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: background 0.3s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--glass-highlight);
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#slide-counter {
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+}
